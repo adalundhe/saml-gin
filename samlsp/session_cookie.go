@@ -74,6 +74,7 @@ func (c *CookieSessionProvider) CreateSession(ctx *gin.Context, assertion *saml.
 		path = "/"
 	}
 
+	ctx.SetSameSite(c.SameSite)
 	ctx.SetCookie(
 		c.Name,
 		value,
@@ -109,6 +110,7 @@ func (c *CookieSessionProvider) DeleteSession(ctx *gin.Context) error {
 	cookie.Path = "/"
 	cookie.Domain = c.Domain
 
+	ctx.SetSameSite(c.SameSite)
 	ctx.SetCookie(
 		cookie.Name,
 		cookie.Value,
