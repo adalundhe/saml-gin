@@ -32,6 +32,7 @@ type Options struct {
 	ForceAuthn              bool // TODO(ross): this should be *bool
 	RequestedAuthnContext   *saml.RequestedAuthnContext
 	CookieSameSite          http.SameSite
+	CookieDomain            string
 	CookieName              string
 	RelayStateFunc          func(w http.ResponseWriter, r *http.Request) string
 	LogoutBindings          []string
@@ -39,6 +40,13 @@ type Options struct {
 	ForceRedirectUrl        *url.URL
 	OverrideSessionProvider SessionProvider
 	OverrideServiceProvider saml.ServiceProvider
+}
+
+func (o Options) cookieDomain() string {
+	if o.CookieDomain != "" {
+		return o.CookieDomain
+	}
+	return o.URL.Host
 }
 
 func getDefaultSigningMethod(signer crypto.Signer) jwt.SigningMethod {
@@ -74,7 +82,7 @@ func DefaultSessionProvider(opts Options) SessionProvider {
 	}
 	return &CookieSessionProvider{
 		Name:     cookieName,
-		Domain:   opts.URL.Host,
+		Domain:   opts.cookieDomain(),
 		MaxAge:   defaultSessionMaxAge,
 		HTTPOnly: true,
 		Secure:   opts.URL.Scheme == "https",
