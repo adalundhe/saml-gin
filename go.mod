@@ -5,7 +5,7 @@ go 1.24.6
 require (
 	github.com/beevik/etree v1.6.0
 	github.com/gin-gonic/gin v1.11.0
-	github.com/golang-jwt/jwt/v5 v5.3.0
+	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/google/go-cmp v0.7.0
 	github.com/juju/errors v1.0.0
 	github.com/loopfz/gadgeto v0.11.5
